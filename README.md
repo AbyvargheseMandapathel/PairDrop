@@ -1,23 +1,31 @@
 <div align="center">
-  <a href="https://github.com/schlagmichdoch/PairDrop">
+  <a href="https://github.com/AbyvargheseMandapathel/PairDrop">
     <img src="public/images/android-chrome-512x512.png" alt="Logo"  width="150" height="150">
   </a>
  
-  # _Send it_, with [PairDrop](https://pairdrop.net)
+  # _Send it_, with FastDrop
 
   <p>
-    Local file sharing <a href="https://pairdrop.net"><strong>in your web browser</strong></a>. 
+    Local file sharing <strong>in your web browser</strong>. 
     <br>
     Inspired by Apple's AirDrop.
     <br> 
-    Fork of Snapdrop.
+    Fork of <a href="https://github.com/schlagmichdoch/PairDrop">PairDrop</a> (originally a fork of Snapdrop).
     <br>
     <br>
-    <a href="https://github.com/schlagmichdoch/PairDrop/issues">Report a bug</a>
+    <a href="https://github.com/AbyvargheseMandapathel/PairDrop/issues">Report a bug</a>
     <br />
-    <a href="https://github.com/schlagmichdoch/PairDrop/issues">Request feature</a>
+    <a href="https://github.com/AbyvargheseMandapathel/PairDrop/issues">Request feature</a>
   </p>
 </div>
+
+## Repository & Licensing
+
+FastDrop is a rebranded fork of [PairDrop](https://github.com/schlagmichdoch/PairDrop).
+* **New Repository**: [AbyvargheseMandapathel/PairDrop](https://github.com/AbyvargheseMandapathel/PairDrop)
+* **Original Repository**: [schlagmichdoch/PairDrop](https://github.com/schlagmichdoch/PairDrop)
+
+This project is licensed under the [GPL-3.0 License](LICENSE).
 <br>
 
 ## Features
@@ -129,6 +137,6 @@ I footed the bill for the domain and the server, and you can help create and mai
 Thank you very much for your contribution!
 
 ## Contributing
-Feel free to [open an issue](https://github.com/schlagmichdoch/pairdrop/issues/new/choose) or a
-[pull request](https://github.com/schlagmichdoch/pairdrop/pulls), following the
+Feel free to [open an issue](https://github.com/AbyvargheseMandapathel/PairDrop/issues/new/choose) or a
+[pull request](https://github.com/AbyvargheseMandapathel/PairDrop/pulls), following the
 [Contributing Guidelines](CONTRIBUTING.md).

@@ -8,6 +8,8 @@ RUN apk add --no-cache nodejs npm
 RUN NODE_ENV="production" npm ci --omit=dev
 
 # Directories and files excluded via .dockerignore
+COPY public ./public
+COPY server ./server
 COPY . .
 
 # environment settings

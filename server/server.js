@@ -1,8 +1,9 @@
 import express from "express";
 import RateLimit from "express-rate-limit";
-import {fileURLToPath} from "url";
-import path, {dirname} from "path";
+import { fileURLToPath } from "url";
+import path, { dirname } from "path";
 import http from "http";
+import fs from "fs";
 
 export default class PairDropServer {
 
@@ -33,7 +34,45 @@ export default class PairDropServer {
         const __dirname = dirname(__filename);
 
         const publicPathAbs = path.join(__dirname, '../public');
-        app.use(express.static(publicPathAbs));
+
+        app.use((req, res, next) => {
+            const isRoot = req.url === '/' || req.url === '';
+            const isStaticTarget = req.url.endsWith('.html') || req.url.endsWith('.json');
+
+            if (isRoot || isStaticTarget) {
+                let filePath = isRoot ? '/index.html' : req.url;
+
+                // remove query params if any
+                filePath = filePath.split('?')[0];
+                filePath = path.join(publicPathAbs, filePath);
+
+                // prevent directory traversal
+                if (!filePath.startsWith(publicPathAbs)) return next();
+
+                try {
+                    // Check if path is a directory (e.g. /lang/)
+                    const stat = fs.statSync(filePath);
+                    if (stat.isFile()) {
+                        let content = fs.readFileSync(filePath, 'utf8');
+                        const brandName = conf.brandName || "PairDrop";
+                        content = content.replace(/{{BRAND_NAME}}/g, brandName);
+
+
+                        if (filePath.endsWith('.json')) {
+                            res.type('application/json');
+                        } else if (filePath.endsWith('.html')) {
+                            res.type('text/html');
+                        }
+                        return res.send(content);
+                    }
+                } catch (e) {
+                    // file doesn't exist, ignore and let next() handle it
+                }
+            }
+            next();
+        });
+
+        app.use(express.static(publicPathAbs, { index: false }));
 
         if (conf.debugMode && conf.rateLimit) {
             console.debug("\n");

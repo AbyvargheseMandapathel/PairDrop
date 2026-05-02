@@ -33,6 +33,13 @@ process.on('unhandledRejection', (reason, promise) => {
 // Evaluate arguments for deployment with Docker and Node.js
 let conf = {};
 
+let localConfig = {};
+try {
+    localConfig = JSON.parse(fs.readFileSync('./config.json', 'utf8'));
+} catch (e) {}
+
+conf.brandName = process.env.BRAND_NAME || localConfig.brandName || "PairDrop";
+
 conf.debugMode = process.env.DEBUG_MODE === "true";
 
 conf.port = process.env.PORT || 3000;
