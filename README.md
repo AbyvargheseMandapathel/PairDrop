@@ -140,3 +140,42 @@ Thank you very much for your contribution!
 Feel free to [open an issue](https://github.com/AbyvargheseMandapathel/PairDrop/issues/new/choose) or a
 [pull request](https://github.com/AbyvargheseMandapathel/PairDrop/pulls), following the
 [Contributing Guidelines](CONTRIBUTING.md).
+
+<!-- openbot-details -->
+## Detailed overview
+
+- **Main language:** JavaScript
+- **Key dependencies:** express, express-rate-limit, ua-parser-js, unique-names-generator, ws
+- **Last updated:** 2026-05-02
+- **License:** GNU General Public License v3.0
+
+### Project structure
+
+- `.dockerignore`
+- `.github/`
+- `.gitignore`
+- `.npmrc`
+- `CONTRIBUTING.md`
+- `Dockerfile`
+- `LICENSE`
+- `config.json`
+- `dev/`
+- `docker-compose-coturn.yml`
+- `docker-compose-dev.yml`
+- `docker-compose.yml`
+- `docs/`
+- `licenses/`
+- `package-lock.json`
+- `package.json`
+- `pairdrop-cli/`
+- `public/`
+- `rtc_config_example.json`
+- `server/`
+- `turnserver_example.conf`
+
+### Getting started
+
+```bash
+npm install
+npm start
+```
